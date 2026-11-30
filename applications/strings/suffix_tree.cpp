@@ -99,7 +99,17 @@ string children_nodes_of(string node, string nodes[], int& nnode, string edges[]
             children.push_back(edges[i][2]);
         }
     }
+    return "";
+}
 
+string children_relation_of(string node, string nodes[], int& nnode, string edges[][3], int& nedge, vector<string[3]>& vchild_edge) {
+    vchild_edge.clear();
+    for (int i=0; i<nedge; i++) {
+        if (edges[i][1] == node) {
+            // string edge1[3] { edges[i][0], edges[i][1], edges[i][2] };
+            vchild_edge.push_back({ edges[i][0], edges[i][1], edges[i][2] });
+        }
+    }
     return "";
 }
 
@@ -124,15 +134,11 @@ string path_label(string leaf_node, string nodes[], int nnode, string edges[][3]
                         parent_node,
                         edgedata
                     ).empty()) {
-
-        
         // path.push_back();
         if (endnode == "root") {
             bRootReached = true;
             break;
         }
-
-        
     }
 
     return "";
@@ -140,22 +146,81 @@ string path_label(string leaf_node, string nodes[], int nnode, string edges[][3]
 
 string ukkonen(string str1) {
     int m = str1.length();
+    // Construct I[1] - Tree 1. 
+    //    Only one Edge (Root,1) L
+    int n;
+    // 
+    nnode = 2;
+    nedge = 1;
+    nodes[0] = "root";
+    nodes[1] = "1"; // Leaf 1
+    edges[0][0] = "root";
+    edges[0][1] = "1";
+    edges[0][2] = str1[0];
 
+    // Phases 
     for (int i=0; i<m-1; i++) {
         // Phase (i+1)
+        
         for (int j = 0; j < i+1; j++) {
+            // extension j
             // 
             string label_find = str1.substr(j, (i-j+1));
-
             // TODO: find the label here
         }
     }
-
     return ""; // Success
 }
 
-string find_label() {
-    // Every
+string find_path(string pathvalue, 
+                    string nodes[], 
+                    const int &nnode, 
+                    string edges[][3], 
+                    const int &nedge,
+                    vector<vector<string>>& vpath
+                ) 
+{
+    // Find every path
+    /*============================================================
+     * 
+     *============================================================*/
+    vpath.clear();
+    string root = nodes[0];
+    
+    // Spreading 
+    std::string stack[1000];
+    std::string stack_plb[1000]; // Path-Label stack
+    std::vector<std::string> vchild;
+    std::vector<std::string[3]> vedge_child;
+    int nstack = 0;
+
+    // Tree Travesal
+    vleave.clear();
+    stack_plb[nstack] = "";
+    stack[nstack++] = root;
+
+    while (nstack > 0) {
+        std::string node = stack[--nstack];
+        std::string pathlabel = stack_plb[nstack]; // Accumulated path label 
+
+        children_relation_of(
+            node, 
+            nodes, nnode,
+            edges, nedge,
+            vedge_child
+        );
+
+        if (vedge_child.size() == 0) {
+            vleave.push_back(node);
+        }
+        else {
+            for (int i = 0; i < vedge_child.size(); i++) {
+                string pathlb2 = pathlabel + vedge_child[2]; // Accumulate Path Label
+                stack[nstack++] = vedge_child[1]; // Children node
+            }
+        }
+    }
+
     return "";
 }
 
@@ -165,8 +230,8 @@ string suffix_extension(string str1, int j, int i) {
 
     // Case 1.
     /*==================================================
-        beta ends at a leaf.
-            [j..i]
+        R1. beta ends at a leaf.
+            beta = S[j..i]
      *==================================================*/
 
 
@@ -197,6 +262,12 @@ void observation_1() {
     //string progress_position(szBuff);
     sprintf(szBuff, "extension %d; phase %d", je + 1, jp + 1);
     //string progress_position(szBuff);
+}
+
+int single_suffix_extension() 
+{
+    
+    return 0;
 }
 
 int main()
