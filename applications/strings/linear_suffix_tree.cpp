@@ -140,7 +140,6 @@ int walk_down(
     return 0;
 }
 
-
 void test_walking_down() {
 	string nodes[1000];
 	string edges[1000][3];
@@ -153,13 +152,13 @@ void test_walking_down() {
 	//        A proper way naming the Middle Leaf node
 	//
 	initialize_tree("root", nodes, nnode, edges, nedge);
-	new_node("xa", "root", nodes, nnode, edges, nedge);
-	new_node("bxac;1", "xa", nodes, nnode, edges, nedge);
-	new_node("a", "root", nodes, nnode, edges, nedge);
-	new_node("bxac;2", "a", nodes, nnode, edges, nedge);
-	new_node("c;5", "a", nodes, nnode, edges, nedge);
-	new_node("c;6", "root", nodes, nnode, edges, nedge);
-	new_node("bxac;3", "root", nodes, nnode, edges, nedge);
+	new_node("xa", "root", "", nodes, nnode, edges, nedge);
+	new_node("bxac;1", "xa", "", nodes, nnode, edges, nedge);
+	new_node("a", "root", "", nodes, nnode, edges, nedge);
+	new_node("bxac;2", "a", "", nodes, nnode, edges, nedge);
+	new_node("c;5", "a", "", nodes, nnode, edges, nedge);
+	new_node("c;6", "root", "", nodes, nnode, edges, nedge);
+	new_node("bxac;3", "root", "", nodes, nnode, edges, nedge);
 
 	vector<vector<string>> vpath;
 	walk_down(nodes, nnode, edges, nedge, "root", vpath);
@@ -178,10 +177,32 @@ void test_walking_down() {
 	}
 }
 
+void init_indices_tree() {
+	string nodes[1000];
+	string edges[1000][2];
+	int		edgelb[1000][2];
+	int nnode;
+	int nedge;
+
+	int aa[2] {1, 2};
+
+	auto copyfunc = [](int (&d)[2], const int (&s)[2]) {
+        std::copy(std::begin(s), std::end(s), std::begin(d));
+    };
+
+	initialize_tree("root", nodes, nnode, edges, edgelb, nedge);
+    new_node<int[2]>("n1", "node", aa, nodes, nnode, edges, edgelb, nedge, copyfunc);
+}
+
 int main()
 {
     string az01[3] { "a", "b", "c" };
     vector<string> v1;
     test_walking_down();
+
+    int aa[3];
+    int aa2[3][2];
+    add_ok<int>( aa );
+    add_ok<int[2]> ( aa2 ); //
     return 0;
 }
