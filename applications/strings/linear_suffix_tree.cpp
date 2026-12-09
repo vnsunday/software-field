@@ -74,36 +74,29 @@ int single_extension(
 
 int walk_down(
     string nodes[],
-    int& nnode,
+    const int& nnode,
     string edges[][3],
-    int& nedge,
+    const int& nedge,
     string node,
 	vector<vector<string>>& vout) {
-    nnode = 0;
-    nedge = 0;
-    vector<array<string,3>> vedge;
-    string wnode; // walking node
 
+	vector<array<string,3>> vedge;
+    string wnode; // walking node
     /*============================================================
         Structuring The Many Paths.
      *============================================================*/
-    string paths[10000];    // Forward star
-    int arrpath[100];
-    int arrpath1[100];
-    int npath;
-
     stack<vector<string>> stack;    // stack
-    // Multiple Dimensional Array 
-    npath = 0;
+
     vout.clear();
     stack.push({ node });
 
     while (!stack.empty()) {
-        // 
+        //
         vector<string> apath = stack.top();
         stack.pop();
-        string node_e = apath[apath.size()-1];
 
+
+        //
         // IsLeaf?
         // Walking-down-node-e first child
         // 
@@ -115,8 +108,16 @@ int walk_down(
          *     (W2C_02) Add every non-1st-child-path to stack (for scanning later)
          *============================================================*/
         do {
+        	string node_e = apath[apath.size()-1];
         	children_relation_of(node_e, nodes, nnode, edges, nedge, vedge);
-        	bLeaf = vedge.size() == 0;
+        	bLeaf = (vedge.size() == 0);
+
+        	// @Debug
+        	printf("node_e = %s. size=%d\r\n", node_e.c_str(), vedge.size());
+        	for (int i =0; i < vedge.size();i++) {
+        		printf("children of (%s): %s\r\n", node_e.c_str(), vedge[i][1].c_str());
+        	}
+        	// @Debug-End
 
         	// 1st children
         	if (!bLeaf) {
@@ -127,10 +128,12 @@ int walk_down(
 
         			stack.push(apath1);
         		}
+        		// Append 1st-child to current walking path
         		apath.push_back(vedge[0][1]);
         	}
+        	// Reaching a Leaf
         	else {
-        		// Yield a result
+        		// Yield (record) the walking path
         		vout.push_back(apath);
         	}
         }
@@ -152,13 +155,21 @@ void test_walking_down() {
 	//        A proper way naming the Middle Leaf node
 	//
 	initialize_tree("root", nodes, nnode, edges, nedge);
-	new_node("xa", "root", "", nodes, nnode, edges, nedge);
+	printf("new_node=%s\r\n", new_node("xa", "root", "", nodes, nnode, edges, nedge).c_str());
 	new_node("bxac;1", "xa", "", nodes, nnode, edges, nedge);
 	new_node("a", "root", "", nodes, nnode, edges, nedge);
 	new_node("bxac;2", "a", "", nodes, nnode, edges, nedge);
 	new_node("c;5", "a", "", nodes, nnode, edges, nedge);
 	new_node("c;6", "root", "", nodes, nnode, edges, nedge);
 	new_node("bxac;3", "root", "", nodes, nnode, edges, nedge);
+
+	print_tree(nodes, nnode, edges, nedge);
+	string node_e("root");
+	for (int i=0; i < nedge; i++) {
+		if (edges[i][0] == node_e) {
+			printf("Found (%s,%s)\r\n", edges[i][0].c_str(), edges[i][1].c_str());
+		}
+	}
 
 	vector<vector<string>> vpath;
 	walk_down(nodes, nnode, edges, nedge, "root", vpath);
@@ -167,11 +178,11 @@ void test_walking_down() {
 		printf("Path(%02d): ", i);
 
 		if (vpath[i].size()>0) {
-			printf("%s", vpath[i][0].c_str());
+			printf("(%s)", vpath[i][0].c_str());
 		}
 
-		for (int j=0; j<vpath[i].size();j++) {
-			printf(", %s", vpath[i][j].c_str());
+		for (int j=1; j<vpath[i].size();j++) {
+			printf(", (%s)", vpath[i][j].c_str());
 		}
 		printf("\r\n");
 	}
@@ -183,7 +194,6 @@ void init_indices_tree() {
 	int		edgelb[1000][2];
 	int nnode;
 	int nedge;
-
 	int aa[2] {1, 2};
 
 	auto copyfunc = [](int (&d)[2], const int (&s)[2]) {
@@ -197,8 +207,11 @@ void init_indices_tree() {
 int main()
 {
     string az01[3] { "a", "b", "c" };
-    vector<string> v1;
+    vector<string> v1 { "x", "y", "z"};
     test_walking_down();
+    vector<string> v2 = v1;
+
+    printf("v2.size=%d; v2[0]=%s\r\n", v2.size(), v2[0].c_str());
 
     int aa[3];
     int aa2[3][2];

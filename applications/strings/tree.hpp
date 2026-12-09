@@ -128,8 +128,7 @@ inline void print_tree(std::string nodes[], int& nnode, std::string edges[][3], 
 // 
 // TODO: Find a way to declare vector<string[3]> without declare a wrapper class (overhead)
 //      Note: define vector<string[3]> would lead to complier error because; string[3] is not CopyInsertable/MoveInsertable
-
-inline std::string children_relation_of(std::string node, std::string nodes[], int& nnode, std::string edges[][3], int& nedge, std::vector<std::array< std::string,3 >>& vchild_edge) {
+inline std::string children_relation_of(std::string node, std::string nodes[], const int& nnode, std::string edges[][3], const int& nedge, std::vector<std::array< std::string,3 >>& vchild_edge) {
     vchild_edge.clear();
     for (int i=0; i<nedge; i++) {
         if (edges[i][0] == node) {
