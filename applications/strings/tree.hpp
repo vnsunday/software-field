@@ -24,7 +24,12 @@ struct DefaultCopy {
 
 struct CompareEdge {
     bool operator()(const std::string val[], const std::string val2[]) const {
-        return val[0] < val2[0];
+    	if ( (val[0] == val2[0])){
+    		return (val[1] < val2[1]);
+    	}
+    	else {
+    		return val[0] < val2[0];
+    	}
     }
 };
 
@@ -77,15 +82,15 @@ inline std::string new_node(std::string node_code, std::string parent_node, std:
     (*pupedg)[0] = newedge[0];
     (*pupedg)[1] = newedge[1];
     (*pupedg)[2] = newedge[2]; 
-
+    nedge++;
     return ""; // Empty : Success
 }
 
 inline std::string parent_node_of(std::string node, std::string nodes[], int& nnode, std::string edges[][3], int& nedge, std::string& parent_node, std::string edge_detail[]) {
     // Find all parent nodes of a specified nodes
     for (int i=0; i<nedge;i++) {
-        if (edges[i][2] == node) {
-            parent_node = edges[i][1];
+        if (edges[i][1] == node) {
+            parent_node = edges[i][0];
 
             edge_detail[0] = edges[i][0];
             edge_detail[1] = edges[i][1];
@@ -106,6 +111,20 @@ inline std::string children_nodes_of(std::string node, std::string nodes[], int&
     return "";
 }
 
+inline void print_tree(std::string nodes[], int& nnode, std::string edges[][3], int& nedge) {
+	printf("Nodes: ");
+	if (nnode > 0) {
+		printf("%s", nodes[0].c_str());
+	}
+	for (int i=0; i<nnode; i++ ) {
+		printf(",%s", nodes[i].c_str());
+	}
+	printf("\r\n");
+	for (int i=0; i<nedge;i++) {
+		printf("(%s,%s)\r\n", edges[i][0].c_str(), edges[i][1].c_str());
+	}
+}
+
 // 
 // TODO: Find a way to declare vector<string[3]> without declare a wrapper class (overhead)
 //      Note: define vector<string[3]> would lead to complier error because; string[3] is not CopyInsertable/MoveInsertable
@@ -113,7 +132,7 @@ inline std::string children_nodes_of(std::string node, std::string nodes[], int&
 inline std::string children_relation_of(std::string node, std::string nodes[], int& nnode, std::string edges[][3], int& nedge, std::vector<std::array< std::string,3 >>& vchild_edge) {
     vchild_edge.clear();
     for (int i=0; i<nedge; i++) {
-        if (edges[i][1] == node) {
+        if (edges[i][0] == node) {
             vchild_edge.push_back({ edges[i][0], edges[i][1], edges[i][2] });
         }
     }
@@ -186,7 +205,6 @@ inline std::string new_node(std::string node_code, std::string parent_node, T la
     // Adding edges (parent_node => node_code)
     std::string (*pupedg)[2]; //
     std::string newedge[2] { parent_node, node_code };
-
     // pupedg = upper_bound()
     // Move back
     pupedg = upper_bound(
@@ -200,7 +218,6 @@ inline std::string new_node(std::string node_code, std::string parent_node, T la
     for (it = edges + nedge, j = nedge; it > pupedg; it--, j--) {
         (*it)[0] = (*(it-1))[0];
         (*it)[1] = (*(it-1))[1];
-
 
         // edge_label[j] = edge_label[j-1];
         copyfnc(edge_label[j-1], edge_label[j]);
