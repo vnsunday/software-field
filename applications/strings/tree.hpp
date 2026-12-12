@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <iostream>
 #include <algorithm>
+#include <array>
 #include <string>
 #include <string.h>
 #include <vector>
@@ -86,7 +87,18 @@ inline std::string new_node(std::string node_code, std::string parent_node, std:
     return ""; // Empty : Success
 }
 
-inline std::string parent_node_of(std::string node, std::string nodes[], int& nnode, std::string edges[][3], int& nedge, std::string& parent_node, std::string edge_detail[]) {
+inline std::string parent_node_of(std::string node, std::string nodes[], int& nnode, std::string edges[][3], int& nedge, std::string& parent_node) {
+    // Find all parent nodes of a specified nodes
+    for (int i=0; i<nedge;i++) {
+        if (edges[i][1] == node) {
+            parent_node = edges[i][0];
+            return ""; // Success
+        }
+    }
+    return "Not Found";
+}
+
+inline std::string parent_node_of(std::string node, std::string nodes[], const int& nnode, std::string edges[][3], const int& nedge, std::string& parent_node, std::string edge_detail[]) {
     // Find all parent nodes of a specified nodes
     for (int i=0; i<nedge;i++) {
         if (edges[i][1] == node) {
@@ -101,7 +113,7 @@ inline std::string parent_node_of(std::string node, std::string nodes[], int& nn
     return "Not Found";
 }
 
-inline std::string children_nodes_of(std::string node, std::string nodes[], int& nnode, std::string edges[][3], int& nedge, std::vector<std::string>& children) {
+inline std::string children_nodes_of(std::string node, std::string nodes[], const int& nnode, std::string edges[][3], const int& nedge, std::vector<std::string>& children) {
     children.clear();
     for (int i=0; i<nedge; i++) {
         if (edges[i][1] == node) {
