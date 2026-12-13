@@ -95,7 +95,6 @@ int walk_down(
         vector<string> apath = stack.top();
         stack.pop();
 
-
         //
         // IsLeaf?
         // Walking-down-node-e first child
@@ -141,6 +140,44 @@ int walk_down(
     }
     /* Output: Every paths from a root to leaf */
     return 0;
+}
+
+string Ukkonen(string str, string nodes[], int& nnode, string edges[][3], int& nedge) {
+	int m = str.length();
+	string sfl[100][2]; // Suffix links
+
+	/*========================================================================
+	 *
+	 * U1. Construct tree I[0]
+	 * U2. Phase(i+1) (for 0 < i+1 <= m-1)   [Phase Loop]
+	 *     Tree I[i+1]=I[i]
+	 *     U2.1. Extension Loop (j=0->i+1)
+	 *     			Applies rules for to update tree I[i+1]
+	 * Note: String is zero-index
+	 *========================================================================*/
+
+	// U1. Construct Tree I[1]
+	initialize_tree("root", nodes, nnode, edges, nedge);
+	new_node("0", "root", str.substr(0,1), nodes, nnode, edges, nedge);
+
+	// Phase Loop
+	for (int i=0; i + 1 <=m-1; i++) {
+		// Phase (i+1)
+
+		for (int j=0; j<=i+1; j++) {
+			// Extension j
+			string beta = str.substr(j, i + 1 - j);  // S[j..i]
+
+			//U2.1. Apply rules
+			// Rule1.
+
+
+			// Rule2.
+
+
+			// Rule3.
+		}
+	}
 }
 
 void test_walking_down() {

@@ -48,6 +48,10 @@ string path_label(string node,
 	return "";
 }
 
+int node_depth() {
+
+}
+
 void build_a_tree() {
     string nodes[1000];
     string edges[1000][3];
@@ -75,7 +79,15 @@ void build_a_tree() {
 void new_node() {
 }
 
+string path1(string& code) {
+	return "";
+}
+
 int main() {
     build_a_tree();
+
+    string code;
+    string ret;
+
     return 0;
 }
