@@ -72,7 +72,7 @@ int single_extension(
     return 0;
 }
 
-int walk_down(
+string walk_down(
     string nodes[],
     const int& nnode,
     string edges[][3],
@@ -139,10 +139,20 @@ int walk_down(
         while (!bLeaf);
     }
     /* Output: Every paths from a root to leaf */
-    return 0;
+    return "";
 }
 
-string Ukkonen(string str, string nodes[], int& nnode, string edges[][3], int& nedge) {
+string find_paths_contains_beta(string beta, string nodes[], int& nnode, string edges[][3], int& nedge) {
+	// Walk down every tree
+	vector<vector<string>> vout;
+	if (walk_down(nodes, nnode, edges, nedge, "root", vout).empty()) {
+		for (int i=0; i<vout.size();i++) {
+
+		}
+	}
+}
+
+string Ukkonen_bruteforce(string str, string nodes[], int& nnode, string edges[][3], int& nedge) {
 	int m = str.length();
 	string sfl[100][2]; // Suffix links
 
@@ -170,6 +180,9 @@ string Ukkonen(string str, string nodes[], int& nnode, string edges[][3], int& n
 
 			//U2.1. Apply rules
 			// Rule1.
+            // Find the end of Beta in the current tree
+			// Walking down all tree paths
+			string root = "root";
 
 
 			// Rule2.
