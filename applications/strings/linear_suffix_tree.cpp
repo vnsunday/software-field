@@ -142,6 +142,68 @@ string walk_down(
     return "";
 }
 
+/*============================================================
+ * Key-Observation:  1st character comparison each branch
+ *     (1) No two edges out of a node can have edge-labels beginning with the same character
+ *============================================================*/
+string walk_down_suffixtree(
+    string nodes[],
+    const int& nnode,
+    string edges[][3],
+    const int& nedge,
+	string node,
+    string beta,
+	vector<string>& vout,
+	int& iedge) {
+
+	vector<array<string,3>> vedge;
+	string wnode; // walking node
+	/*============================================================
+		Structuring The Many Paths.
+	 *============================================================*/
+	stack<vector<string>> stack;    // stack
+
+	vout.clear();
+	stack.push({ node });
+	int iwb = 0;    // Walking Beta index
+	int nbt = beta.length(); // Length of beta
+	iedge = -1;
+	int i, j;
+	int nLE; // Edge-length
+	bool bMatched = true;
+
+	vout.clear();
+
+
+	// Choose Branch
+	while ((iwb < nbt) && bMatched) {
+		// int m,n
+		// Choose Right Branch
+		children_relation_of(node, nodes, nnode, edges, nedge, vedge);
+
+		for (i=0; i<vedge.size(); i++) {
+			if (vedge[i][2][0] == beta[iwb]) {
+				break; // Found
+			}
+		}
+
+		// Found
+		if (i < vedge.size()) {
+			iwb++;
+			iedge = 1; // root
+			nLE = vedge[i][2].length();
+
+			for (; iedge < nLE && iwb < nbt && vedge[i][2][iedge] == beta[iwb]; iedge++, iwb++) {}
+			node = vedge[i][1]; // Node
+		}
+		else {
+			bMatched = false;
+		}
+	}
+	/* Output: Every paths from a root to leaf */
+	return "";
+}
+
 string find_paths_contains_beta(string beta, string nodes[], int& nnode, string edges[][3], int& nedge) {
 	// Walk down every tree
 	vector<vector<string>> vout;
