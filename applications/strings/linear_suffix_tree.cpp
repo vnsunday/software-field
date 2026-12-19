@@ -8,6 +8,7 @@
 #include "tree.hpp"
 
 using namespace std;
+
 /*==================================================
     i: phase (i+1)  
     j: extension 
@@ -112,7 +113,7 @@ string walk_down(
         	bLeaf = (vedge.size() == 0);
 
         	// @Debug
-        	printf("node_e = %s. size=%d\r\n", node_e.c_str(), vedge.size());
+        	printf("node_e = %s. size=%lu\r\n", node_e.c_str(), vedge.size());
         	for (int i =0; i < vedge.size();i++) {
         		printf("children of (%s): %s\r\n", node_e.c_str(), vedge[i][1].c_str());
         	}
@@ -212,6 +213,7 @@ string find_paths_contains_beta(string beta, string nodes[], int& nnode, string 
 
 		}
 	}
+	return "";
 }
 
 string Ukkonen_bruteforce(string str, string nodes[], int& nnode, string edges[][3], int& nedge) {
@@ -229,13 +231,20 @@ string Ukkonen_bruteforce(string str, string nodes[], int& nnode, string edges[]
 	 *========================================================================*/
 
 	// U1. Construct Tree I[1]
+    string rfn; // Reference to Furthest Node
+    string rpen; // Reference to Pre-end Node
+                    // Meaning: (rpen, rfn) is the furthest edge in current tree
 	initialize_tree("root", nodes, nnode, edges, nedge);
 	new_node("0", "root", str.substr(0,1), nodes, nnode, edges, nedge);
+    
+    rfn = "0";
+    rpen = "root";
 
 	// Phase Loop
 	for (int i=0; i + 1 <=m-1; i++) {
 		// Phase (i+1)
 
+        // The 1st extension j=0
 		for (int j=0; j<=i+1; j++) {
 			// Extension j
 			string beta = str.substr(j, i + 1 - j);  // S[j..i]
@@ -246,13 +255,31 @@ string Ukkonen_bruteforce(string str, string nodes[], int& nnode, string edges[]
 			// Walking down all tree paths
 			string root = "root";
 
-
 			// Rule2.
 
-
 			// Rule3.
+            
 		}
 	}
+	return "";
+}
+
+string Ukkonen() {
+    /*============================================================
+     * Suffix Links
+     *============================================================*/
+    string vsfl[100][2]; // Suffix Links
+    int nsfl = 0; // Suffix Link Count
+    int i, j; // 
+
+    // Add. A suffix Links
+    string v = "root";
+    string sv = "leaf1";
+    string ar[2] { v, sv };
+	string (*it)[2];
+    it = std::upper_bound(vsfl, vsfl + nsfl, ar);
+
+    return "";
 }
 
 void test_walking_down() {
@@ -323,7 +350,7 @@ int main()
     test_walking_down();
     vector<string> v2 = v1;
 
-    printf("v2.size=%d; v2[0]=%s\r\n", v2.size(), v2[0].c_str());
+    printf("v2.size=%lu; v2[0]=%s\r\n", v2.size(), v2[0].c_str());
 
     int aa[3];
     int aa2[3][2];
